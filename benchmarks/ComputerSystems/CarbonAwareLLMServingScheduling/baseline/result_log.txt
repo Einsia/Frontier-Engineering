@@ -1,0 +1,87 @@
+CarbonAwareLLMServingScheduling baseline verification
+===================================================
+
+Date: 2026-12-07 (Asia/Shanghai)
+Environment: Windows PowerShell, Python 3.14.7
+Candidate: scripts/init.py (RoundRobin starter)
+Reference policy: RoundRobinPolicy
+Reference cache: trusted_reference_results.json
+
+Command:
+python verification/evaluator.py scripts/init.py
+
+Result recorded by the final verification run:
+{
+  "combined_score": 0.0,
+  "valid": 1.0,
+  "mean_carbon_savings_vs_round_robin_pct": 0.0,
+  "mean_ttft_slo_violation_fraction": 0.0,
+  "mean_tpot_slo_violation_fraction": 0.0,
+  "mean_either_slo_violation_fraction": 0.0,
+  "mean_completion_rate": 1.0,
+  "mean_ttft_p50_ms": 174.4362000994915,
+  "mean_ttft_p90_ms": 315.56447844835503,
+  "mean_ttft_p99_ms": 387.85326837330456,
+  "mean_tpot_p99_ms": 15.393484957719863,
+  "scenarios_total": 20.0,
+  "scenarios_valid": 20.0,
+  "candidate_operational_carbon_g_mean": 309.74437555,
+  "round_robin_operational_carbon_g_mean": 309.74437555,
+  "mean_carbon_reduction_fraction": 0.0,
+  "carbon_savings_vs_round_robin_pct": 0.0,
+  "ttft_slo_violation_fraction": 0.0,
+  "tpot_slo_violation_fraction": 0.0,
+  "either_slo_violation_fraction": 0.0,
+  "completion_rate": 1.0,
+  "ttft_p50_ms": 174.4362000994915,
+  "ttft_p90_ms": 315.56447844835503,
+  "ttft_p99_ms": 387.85326837330456,
+  "candidate_runtime_s": 44.87121399999887,
+  "reference_runtime_s": 0.0,
+  "runtime_s": 51.44244920000074,
+  "worker_failures": 0.0,
+  "reference_cache_hit": 1.0
+}
+
+Unit tests:
+python -m unittest discover -s tests -v
+Ran 48 tests in 6.252s
+OK
+
+Scoring contract:
+score = 100 * (C_RR - C_CAND) / C_RR
+
+The starter is the RoundRobin reference, so its score is exactly 0. The
+combined score is the mean of the 20 scenario scores only when all scenarios are
+valid; otherwise it is -1e18. This scalar 0-100 score is a benchmark-normalized
+adaptation of Carbon-SLO's same-load operational-carbon savings versus
+RoundRobin. The cited paper reports the savings comparison but does not define
+this exact scalar benchmark score verbatim.
+
+Operational carbon boundary:
+operational_carbon_g includes active prefill/decode energy, GPU idle energy, and
+PUE. It excludes independent host energy, manufacturing, embodied hardware, and
+end-of-life emissions. It is not a full lifecycle carbon footprint and is not a
+complete reproduction of the paper's broader operational-carbon accounting.
+
+Reference diagnostics:
+- RoundRobin mean operational carbon: 309.74437555 g
+- Candidate mean operational carbon: 309.74437555 g
+
+Unified framework verification:
+Command:
+python -m frontier_eval task=unified task.benchmark=ComputerSystems/CarbonAwareLLMServingScheduling algorithm.iterations=0
+
+Result:
+- combined_score: 0.0
+- valid: 1.0
+- scenarios_total: 20
+- scenarios_valid: 20
+- candidate_operational_carbon_g_mean: 309.7444
+- round_robin_operational_carbon_g_mean: 309.7444
+- carbon_savings_vs_round_robin_pct: 0.0
+- TTFT/TPOT violation fractions: 0.0
+- completion_rate: 1.0
+- worker_failures: 0
+- reference_cache_hit: 1.0
+- runtime_s: about 80 s

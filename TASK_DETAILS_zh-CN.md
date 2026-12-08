@@ -204,13 +204,17 @@ Frontier-Eng 目前已覆盖以下领域的任务。每个任务均配有可运�
       <td>偏振复用全息</td>
     </tr>
     <tr>
-      <td rowspan="2"><b>ComputerSystems</b></td>
+      <td rowspan="3"><b>ComputerSystems</b></td>
       <td><code>MallocLab</code></td>
       <td>高性能 C 动态内存分配器（utilization &amp; throughput）</td>
     </tr>
     <tr>
       <td><code>DuckDBWorkloadOptimization</code></td>
       <td>基于 DuckDB 官方 workload 的索引 / 物化视图选择与查询改写</td>
+    </tr>
+    <tr>
+      <td><code>CarbonAwareLLMServingScheduling</code></td>
+      <td>碳排与 SLO 感知的地理分布式 LLM 请求调度</td>
     </tr>
     <tr>
       <td><b>EngDesign</b></td>

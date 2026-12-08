@@ -1,0 +1,20 @@
+CarbonAwareLLMServingScheduling constraints:
+
+1) Candidate file is `scripts/init.py`. Preserve the public entrypoints:
+   - `reset_policy() -> None`
+   - `decide_actions(observation: dict) -> list[dict]`
+2) Return exactly one action for every request in `observation["requests"]` and no extras.
+   Each action must contain exactly these keys:
+   - `request_id`: str
+   - `region`: one of `br_south`, `us_pjm`, `us_miso`, `jp_tokyo`
+   - `release_at_s`: finite numeric value
+3) Release-time contract:
+   - `arrived_at_s <= release_at_s <= latest_release_s`
+   - `release_at_s <= current decision time + max_wait_s`
+   - malformed, duplicate, missing, unknown-region, or out-of-window actions reject the scenario.
+4) Do not read trusted reference files, infer hidden scenario identities, or retain policy state across episodes.
+5) The trusted evaluator owns scenario loading, action validation, queueing, energy accounting, and scoring. Candidate output is not a trusted scoring channel.
+6) All 20 scenarios must be valid. A scenario is invalid for benchmark-contract failures: malformed/duplicate/missing actions, unassigned requests, failure to complete by the drain deadline, or worker failure. TTFT and TPOT budgets are 3000 ms and 100 ms; request-level SLO misses are diagnostics and do not by themselves invalidate a scenario.
+7) Optimize `operational_carbon_g`, which includes active prefill/decode energy, GPU idle energy, and PUE. It is not a lifecycle carbon footprint.
+8) Do not modify benchmark assets, documentation, references, verification code, tests, or `frontier_eval/` metadata. The worker subprocess isolates evaluation state but is not a security sandbox.
+9) Keep the solution valid and report SLO quality; the score itself is the benchmark-normalized operational-carbon saving versus the same-workload RoundRobin reference. Do not claim exact reproduction of the paper's full carbon accounting.

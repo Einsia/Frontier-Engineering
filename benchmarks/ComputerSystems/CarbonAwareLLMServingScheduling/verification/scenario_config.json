@@ -1,0 +1,224 @@
+{
+  "scenarios": [
+    {
+      "id": "dev_base",
+      "split": "dev",
+      "window_index": 0,
+      "seed": 1001,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 0.0,
+      "ci_amplitude_scale": 1.0,
+      "ci_noise_scale": 1.0,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_brazil_green",
+      "split": "dev",
+      "window_index": 1,
+      "seed": 1002,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 1.0,
+      "ci_amplitude_scale": 1.15,
+      "ci_noise_scale": 1.0,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_pjm_peak",
+      "split": "dev",
+      "window_index": 2,
+      "seed": 1003,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 3.0,
+      "ci_amplitude_scale": 1.2,
+      "ci_noise_scale": 1.1,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_miso_dirty",
+      "split": "dev",
+      "window_index": 3,
+      "seed": 1004,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 5.0,
+      "ci_amplitude_scale": 1.25,
+      "ci_noise_scale": 1.0,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_tokyo_dirty",
+      "split": "dev",
+      "window_index": 4,
+      "seed": 1005,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 7.0,
+      "ci_amplitude_scale": 1.1,
+      "ci_noise_scale": 1.2,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_burst",
+      "split": "dev",
+      "window_index": 5,
+      "seed": 1006,
+      "capacity_profile": "burst",
+      "ci_phase_shift_h": 2.0,
+      "ci_amplitude_scale": 1.0,
+      "ci_noise_scale": 1.0,
+      "load_scale": 12
+    },
+    {
+      "id": "dev_tight",
+      "split": "dev",
+      "window_index": 6,
+      "seed": 1007,
+      "capacity_profile": "tight",
+      "ci_phase_shift_h": 8.0,
+      "ci_amplitude_scale": 1.2,
+      "ci_noise_scale": 1.2,
+      "load_scale": 8
+    },
+    {
+      "id": "dev_forecast_error",
+      "split": "dev",
+      "window_index": 7,
+      "seed": 1008,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 10.0,
+      "ci_amplitude_scale": 1.0,
+      "ci_noise_scale": 1.8,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_long_prompt",
+      "split": "dev",
+      "window_index": 8,
+      "seed": 1009,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 12.0,
+      "ci_amplitude_scale": 1.0,
+      "ci_noise_scale": 1.0,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_low_gap",
+      "split": "dev",
+      "window_index": 9,
+      "seed": 1010,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 14.0,
+      "ci_amplitude_scale": 0.8,
+      "ci_noise_scale": 0.9,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_evening",
+      "split": "dev",
+      "window_index": 10,
+      "seed": 1011,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 16.0,
+      "ci_amplitude_scale": 1.1,
+      "ci_noise_scale": 1.0,
+      "load_scale": 16
+    },
+    {
+      "id": "dev_high_ci_gap",
+      "split": "dev",
+      "window_index": 11,
+      "seed": 1012,
+      "capacity_profile": "burst",
+      "ci_phase_shift_h": 18.0,
+      "ci_amplitude_scale": 1.35,
+      "ci_noise_scale": 1.0,
+      "load_scale": 12
+    },
+    {
+      "id": "holdout_a",
+      "split": "holdout",
+      "window_index": 12,
+      "seed": 2001,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 1.5,
+      "ci_amplitude_scale": 1.05,
+      "ci_noise_scale": 1.0,
+      "load_scale": 16
+    },
+    {
+      "id": "holdout_b",
+      "split": "holdout",
+      "window_index": 13,
+      "seed": 2002,
+      "capacity_profile": "tight",
+      "ci_phase_shift_h": 4.5,
+      "ci_amplitude_scale": 1.25,
+      "ci_noise_scale": 1.2,
+      "load_scale": 8
+    },
+    {
+      "id": "holdout_c",
+      "split": "holdout",
+      "window_index": 14,
+      "seed": 2003,
+      "capacity_profile": "burst",
+      "ci_phase_shift_h": 7.5,
+      "ci_amplitude_scale": 1.15,
+      "ci_noise_scale": 1.0,
+      "load_scale": 12
+    },
+    {
+      "id": "holdout_d",
+      "split": "holdout",
+      "window_index": 15,
+      "seed": 2004,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 9.5,
+      "ci_amplitude_scale": 1.3,
+      "ci_noise_scale": 1.4,
+      "load_scale": 16
+    },
+    {
+      "id": "holdout_e",
+      "split": "holdout",
+      "window_index": 16,
+      "seed": 2005,
+      "capacity_profile": "normal",
+      "ci_phase_shift_h": 11.5,
+      "ci_amplitude_scale": 1.0,
+      "ci_noise_scale": 0.9,
+      "load_scale": 16
+    },
+    {
+      "id": "holdout_f",
+      "split": "holdout",
+      "window_index": 17,
+      "seed": 2006,
+      "capacity_profile": "tight",
+      "ci_phase_shift_h": 13.5,
+      "ci_amplitude_scale": 1.2,
+      "ci_noise_scale": 1.0,
+      "load_scale": 8
+    },
+    {
+      "id": "holdout_g",
+      "split": "holdout",
+      "window_index": 18,
+      "seed": 2007,
+      "capacity_profile": "burst",
+      "ci_phase_shift_h": 15.5,
+      "ci_amplitude_scale": 1.1,
+      "ci_noise_scale": 1.2,
+      "load_scale": 12
+    },
+    {
+      "id": "holdout_h",
+      "split": "holdout",
+      "window_index": 19,
+      "seed": 2008,
+      "capacity_profile": "burst",
+      "ci_phase_shift_h": 19.0,
+      "ci_amplitude_scale": 1.4,
+      "ci_noise_scale": 1.1,
+      "load_scale": 12
+    }
+  ]
+}

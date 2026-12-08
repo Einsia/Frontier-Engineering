@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "benchmark": "ComputerSystems/CarbonAwareLLMServingScheduling",
+  "reviewed_on": "2026-12-07",
+  "engineering_problem": {
+    "summary": "Geo-distributed LLM serving faces a carbon-versus-SLO tension: moving work to lower-carbon regions can overload finite inference capacity and increase TTFT/TPOT.",
+    "paper": "Dissecting the Carbon-SLO Tension in Geo-Distributed LLM Serving",
+    "paper_url": "https://arxiv.org/abs/2610.14571",
+    "repository": "https://github.com/topcuburak/carbon-slo-at-geoscale",
+    "repository_revision": "34428ee4829828ff9c593a7b403f4c337af82a36",
+    "evidence": [
+      "Abstract: carbon-aware spatial scheduling is constrained by latency and modern queueing/continuous-batching dynamics.",
+      "Evaluation: reports up to 60% carbon reduction relative to RoundRobin with about 3% average SLO violation.",
+      "Method: explicitly models queueing, continuous batching, KV admission, prefill, decode, TTFT and TPOT."
+    ]
+  },
+  "evaluator_basis": [
+    {
+      "component": "RoundRobin reference",
+      "implementation": "verification/benchmark_core.py:RoundRobinPolicy",
+      "upstream_evidence": "references/upstream/carbon_slo/round_robin.py",
+      "fidelity": "The benchmark reproduces the upstream sorted-region pointer behavior. It does not copy the upstream scheduler service."
+    },
+    {
+      "component": "Carbon comparison",
+      "implementation": "verification/benchmark_core.py:score_scenario",
+      "upstream_evidence": "Carbon-SLO evaluation section",
+      "fidelity": "The benchmark score is 100 * (C_RR - C_CAND) / C_RR, a benchmark-normalized adaptation of the paper's same-load operational-carbon savings comparison against RoundRobin. RoundRobin therefore maps to 0 benchmark points, and a 10% saving maps to 10 points. The paper reports savings; it does not define this 0-to-100 benchmark score verbatim."
+    },
+    {
+      "component": "TTFT and TPOT SLO diagnostics",
+      "implementation": "verification/simulator.py",
+      "upstream_evidence": "references/upstream/carbon_slo/latency_fit_tp1_llama3_8B.json and references/config.json",
+      "fidelity": "Uses the paper's Llama-3.1-8B TP=1 budgets of 3000 ms TTFT and 100 ms TPOT. Request-level violation fractions and TTFT p50/p90/p99 follow the paper's reported metrics. SLO misses are diagnostics, not an invented scalar penalty."
+    },
+    {
+      "component": "Energy and latency model",
+      "implementation": "verification/simulator.py",
+      "upstream_evidence": "references/upstream/carbon_slo/energy_fit_tp1_llama3_8B.json and references/upstream/carbon_slo/latency_fit_tp1_llama3_8B.json",
+      "fidelity": "Uses the public fitted coefficients inside one CPU-only analytical engine-step simulator. It is not a GPU run and is not a full reproduction of Carbon-SLO."
+    },
+    {
+      "component": "Workload",
+      "implementation": "references/workload_fixtures.json",
+      "upstream_evidence": "BurstGPT_1.csv from the pinned BurstGPT repository revision",
+      "fidelity": "Twenty fixed four-hour windows are deterministically derived; one fixed 30-minute slice is selected per scenario. The fixture is not the complete trace."
+    }
+  ],
+  "evaluator_contract": {
+    "paper": "Dissecting the Carbon-SLO Tension in Geo-Distributed LLM Serving",
+    "paper_url": "https://arxiv.org/abs/2610.14571",
+    "repository": "https://github.com/topcuburak/carbon-slo-at-geoscale",
+    "repository_revision": "34428ee4829828ff9c593a7b403f4c337af82a36",
+    "reference_policy": "round_robin",
+    "reference_workload": "same episode workload for candidate and RoundRobin",
+    "paper_metric": "total operational-carbon savings versus RoundRobin on the same workload",
+    "score_formula": "100 * (C_RR - C_CAND) / C_RR",
+    "formula_classification": "benchmark-normalized adaptation of Carbon-SLO same-load carbon savings versus RoundRobin",
+    "slo_budgets_ms": {
+      "ttft": 3000.0,
+      "tpot": 100.0
+    },
+    "slo_diagnostics": [
+      "request-level TTFT violation fraction",
+      "request-level TPOT violation fraction",
+      "TTFT p50/p90/p99",
+      "TPOT p99"
+    ],
+    "slo_miss_invalidates_scenario": false,
+    "ttft_scope": "user-observed TTFT: queueing, prefill/engine time, forwarding, and network time",
+    "carbon_accounting": {
+      "includes": [
+        "active prefill energy",
+        "active decode energy",
+        "GPU idle energy",
+        "PUE"
+      ],
+      "excludes": [
+        "independent host energy",
+        "manufacturing",
+        "embodied emissions",
+        "end-of-life impacts"
+      ],
+      "exact_paper_reproduction": false,
+      "note": "Carbon-SLO reports total operational carbon including host energy. This benchmark intentionally uses a reduced boundary and must not be described as a full reproduction of that accounting."
+    },
+    "scenario_inputs": "synthetic scenario assumption where not sourced upstream",
+    "simulator": "CPU-only analytical simulator; does not start a GPU"
+  },
+  "upstream_artifacts": [
+    {
+      "path": "references/upstream/carbon_slo/LICENSE",
+      "source": "https://github.com/topcuburak/carbon-slo-at-geoscale",
+      "revision": "34428ee4829828ff9c593a7b403f4c337af82a36",
+      "license": "MIT",
+      "sha256": "a4e17608c6a1f6dcea5bbae938dd04fc9f13fe8c764a36d9141e877b072f9b83"
+    },
+    {
+      "path": "references/upstream/carbon_slo/round_robin.py",
+      "source": "https://github.com/topcuburak/carbon-slo-at-geoscale",
+      "revision": "34428ee4829828ff9c593a7b403f4c337af82a36",
+      "license": "MIT",
+      "sha256": "c483e1ccd5ad38b3900a8775adad9f7a96a63b4c21f6ef732e8ab303af61d036"
+    },
+    {
+      "path": "references/upstream/carbon_slo/energy_fit_tp1_llama3_8B.json",
+      "source": "https://github.com/topcuburak/carbon-slo-at-geoscale",
+      "revision": "34428ee4829828ff9c593a7b403f4c337af82a36",
+      "license": "MIT",
+      "sha256": "52c6b9247d1531f7ba094d451d7006e8dade3a1c77bd4c435f82a48d1d969d75"
+    },
+    {
+      "path": "references/upstream/carbon_slo/latency_fit_tp1_llama3_8B.json",
+      "source": "https://github.com/topcuburak/carbon-slo-at-geoscale",
+      "revision": "34428ee4829828ff9c593a7b403f4c337af82a36",
+      "license": "MIT",
+      "sha256": "e0dcee90655f99f38ef53d6da6e01b2aba64131652d37971d6edbb4f70607925"
+    },
+    {
+      "path": "references/upstream/carbon_slo/fig4_llama_greedy.json",
+      "source": "https://github.com/topcuburak/carbon-slo-at-geoscale",
+      "revision": "34428ee4829828ff9c593a7b403f4c337af82a36",
+      "license": "MIT",
+      "sha256": "540ab4e5dddadfb8e17c78a049a89df2b8362ec5743678be4ad57023573ecfbc"
+    },
+    {
+      "path": "references/upstream/carbon_slo/fig4_llama_ilp_rr.json",
+      "source": "https://github.com/topcuburak/carbon-slo-at-geoscale",
+      "revision": "34428ee4829828ff9c593a7b403f4c337af82a36",
+      "license": "MIT",
+      "sha256": "1df846c915398e9495f2711befdd8dfa48ab306f907b4b43c1f9935ad16edff2"
+    },
+    {
+      "path": "references/upstream/burstgpt/LICENSE",
+      "source": "https://github.com/HPMLL/BurstGPT",
+      "revision": "d895a53bb7b8ec137d0d2fe203b335835a78c10a",
+      "license": "CC BY 4.0",
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+    }
+  ],
+  "derived_assets": [
+    {
+      "path": "references/workload_fixtures.json",
+      "sha256": "5454d6dc011d9f84c586363b12999f338e08fc2f1fb73dd67d8cbb71d0fcc288",
+      "rebuild": "python scripts/prepare_workload_fixture.py --source-csv BurstGPT_1.csv --check"
+    }
+  ],
+  "benchmark_assumptions": [
+    {
+      "item": "Regional carbon-intensity tapes",
+      "classification": "synthetic scenario assumption",
+      "location": "references/config.json and verification/simulator.py:CarbonTape",
+      "note": "Sinusoidal tapes use illustrative regional means/ranges. They are not measured time series and are not redistributed Electricity Maps data."
+    },
+    {
+      "item": "Inter-region RTT",
+      "classification": "synthetic scenario assumption",
+      "location": "references/config.json:rtt_ms",
+      "note": "Illustrative values for exercising cross-region dispatch; not network telemetry."
+    },
+    {
+      "item": "PUE",
+      "classification": "synthetic scenario assumption",
+      "location": "references/config.json",
+      "note": "Uniform 1.1, matching the Carbon-SLO default. It cannot create spatial ranking effects."
+    },
+    {
+      "item": "GPU counts, batch limits, KV capacities",
+      "classification": "synthetic scenario assumption",
+      "location": "references/config.json:capacity_profiles",
+      "note": "Chosen to exercise queueing and KV pressure; not measurements of a named production cluster."
+    },
+    {
+      "item": "Source-region weights",
+      "classification": "synthetic scenario assumption",
+      "location": "references/config.json:source_region_weights",
+      "note": "Weights govern where synthetic requests originate; they are not production traffic fractions."
+    },
+    {
+      "item": "Five-second deferral and 0.5-second decision cadence",
+      "classification": "benchmark design assumption",
+      "location": "references/config.json:episode",
+      "note": "These bound the action space for an interactive scheduling benchmark. Carbon-SLO's production scheduler uses different polling and batching settings."
+    }
+  ],
+  "fidelity_limits": [
+    "The simulator is CPU-only and analytical; it does not start a GPU, vLLM, or a distributed serving cluster.",
+    "The operational carbon model includes active prefill/decode energy, GPU idle energy, and PUE, but excludes independent host energy, embodied emissions, and lifecycle impacts.",
+    "The Carbon-SLO paper reports total operational carbon including idle and host energy; this benchmark intentionally does not claim to reproduce that total.",
+    "The four-region topology and synthetic carbon tapes are a smaller adaptation, not the paper's 16-datacenter topology or real Electricity Maps input series.",
+    "The checked-in BurstGPT fixture is a reduced derivative, not a full workload replay.",
+    "The public evaluator, its scenarios, and its RoundRobin reference are reproducible; hidden naming reduces convenience overfitting but is not cryptographic secrecy."
+  ]
+}

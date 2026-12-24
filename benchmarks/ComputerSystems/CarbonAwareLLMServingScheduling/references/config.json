@@ -1,0 +1,194 @@
+{
+  "benchmark_id": "ComputerSystems/CarbonAwareLLMServingScheduling",
+  "model": {
+    "name": "Llama-3.1-8B-Instruct",
+    "tp": 1,
+    "hardware_class": "A100-40GB-class",
+    "kv_bytes_per_token": 262144,
+    "source_note": "Analytical coefficients are bundled copies of the public Carbon-SLO fitting artifacts. They are per-GPU, per-engine-step values for this exact model and TP."
+  },
+  "region_order": [
+    "br_south",
+    "us_pjm",
+    "us_miso",
+    "jp_tokyo"
+  ],
+  "regions": {
+    "br_south": {
+      "display_name": "Brazil South",
+      "mean_ci_g_per_kwh": 45.85,
+      "p10_ci_g_per_kwh": 27.5,
+      "p90_ci_g_per_kwh": 67.8,
+      "pue": 1.1,
+      "phase_hours": 4.2
+    },
+    "us_pjm": {
+      "display_name": "US-PJM",
+      "mean_ci_g_per_kwh": 321.0,
+      "p10_ci_g_per_kwh": 276.9,
+      "p90_ci_g_per_kwh": 374.5,
+      "pue": 1.1,
+      "phase_hours": 13.0
+    },
+    "us_miso": {
+      "display_name": "US-MISO",
+      "mean_ci_g_per_kwh": 412.3,
+      "p10_ci_g_per_kwh": 329.5,
+      "p90_ci_g_per_kwh": 488.3,
+      "pue": 1.1,
+      "phase_hours": 15.5
+    },
+    "jp_tokyo": {
+      "display_name": "Japan Tokyo",
+      "mean_ci_g_per_kwh": 453.5,
+      "p10_ci_g_per_kwh": 345.6,
+      "p90_ci_g_per_kwh": 501.8,
+      "pue": 1.1,
+      "phase_hours": 20.0
+    }
+  },
+  "rtt_ms": {
+    "br_south": {
+      "br_south": 2.0,
+      "us_pjm": 124.0,
+      "us_miso": 128.0,
+      "jp_tokyo": 280.0
+    },
+    "us_pjm": {
+      "br_south": 124.0,
+      "us_pjm": 2.0,
+      "us_miso": 25.0,
+      "jp_tokyo": 190.0
+    },
+    "us_miso": {
+      "br_south": 128.0,
+      "us_pjm": 25.0,
+      "us_miso": 2.0,
+      "jp_tokyo": 194.0
+    },
+    "jp_tokyo": {
+      "br_south": 280.0,
+      "us_pjm": 190.0,
+      "us_miso": 194.0,
+      "jp_tokyo": 2.0
+    }
+  },
+  "capacity_profiles": {
+    "normal": {
+      "gpus": {
+        "br_south": 2,
+        "us_pjm": 4,
+        "us_miso": 4,
+        "jp_tokyo": 3
+      },
+      "batch_limit": 32,
+      "kv_tokens_per_gpu": 32768
+    },
+    "tight": {
+      "gpus": {
+        "br_south": 1,
+        "us_pjm": 2,
+        "us_miso": 2,
+        "jp_tokyo": 2
+      },
+      "batch_limit": 16,
+      "kv_tokens_per_gpu": 24576
+    },
+    "burst": {
+      "gpus": {
+        "br_south": 2,
+        "us_pjm": 3,
+        "us_miso": 3,
+        "jp_tokyo": 2
+      },
+      "batch_limit": 24,
+      "kv_tokens_per_gpu": 28672
+    }
+  },
+  "energy": {
+    "idle_w_per_gpu": 72.25358627535056,
+    "coefficients": {
+      "e0": 4.025327102045092,
+      "e0_p": -0.6369436730751885,
+      "e0_plo": 0.3486207858286433,
+      "e_d": 0.03341914419701777,
+      "e_kv": 4.096921025855792e-05,
+      "e_att": 5.357408508267394e-07,
+      "e_p": 0.024173281697732068,
+      "e_pr": 0.0
+    },
+    "prefill_plateau_tokens": 128,
+    "source_note": "Joules per GPU per engine step. Active energy is fitted from measured A100 vLLM blocks; idle power is the measured start-state idle level. See references/design_notes.md."
+  },
+  "latency": {
+    "ttft": {
+      "b0": 14.625316074608383,
+      "b1": 0.021500151688564784,
+      "b2": 0.044955955723694846,
+      "b3": -0.0036523744162194525,
+      "b4": 0.03673059463417672,
+      "b5": 1.2112012200138356e-06,
+      "k1": 192.0,
+      "k2": 1024.0,
+      "seq_len_max": 14336.0,
+      "prefill_tokens_per_step_max": 32768.0
+    },
+    "tpot": {
+      "c0": 14.591246572443556,
+      "c1": 0.06104374451634029,
+      "c2": 0.00010092278446353139,
+      "c3": 7.146239644561321e-05,
+      "c4": 0.0,
+      "c5": 1.1586411260977592e-08,
+      "bs_max": 512.0,
+      "kv_max": 102848.0,
+      "avg_kv_max": 4787.0
+    },
+    "source_note": "Coefficients from the public Carbon-SLO analytical fit files for Llama-3.1-8B TP=1. They are used inside the fitted envelope; values outside it are explicitly reported as extrapolation in artifacts."
+  },
+  "episode": {
+    "arrival_window_s": 1800.0,
+    "window_start_s": null,
+    "drain_s": 900.0,
+    "decision_tick_s": 0.5,
+    "decision_interval_s": 0.5,
+    "max_wait_s": 5.0,
+    "ttft_slo_ms": 3000.0,
+    "tpot_slo_ms": 100.0,
+    "forecast_horizon_s": 3600.0
+  },
+  "workload": {
+    "fixture": "references/workload_fixtures.json",
+    "source_dataset": "BurstGPT_1.csv",
+    "source_paper": "https://arxiv.org/abs/2401.17644",
+    "source_repository": "https://github.com/HPMLL/BurstGPT",
+    "license": "CC BY 4.0",
+    "note": "The checked-in fixture is a deterministic derived representation of 20 fixed four-hour BurstGPT windows. See references/PROVENANCE.md and scripts/prepare_workload_fixture.py for the exact transformation."
+  },
+  "provenance": {
+    "workload": "BurstGPT-derived fixed windows; exact source revision and rebuild procedure are recorded in references/PROVENANCE.md.",
+    "carbon_intensity": "Synthetic sinusoidal tapes calibrated only to illustrative regional mean/p10/p90 values. These are scenario assumptions, not measured time series and not redistributed Electricity Maps data.",
+    "rtt": "Illustrative inter-region round-trip assumptions for scenario construction; not measured network telemetry.",
+    "pue": "Uniform 1.1 scenario assumption, matching the public Carbon-SLO default. It is intentionally identical across regions so it cannot create spatial ranking effects.",
+    "capacity": "Scenario capacity profiles are assumptions used to exercise queueing and KV pressure; they are not measurements of any named production cluster."
+  },
+  "source_region_weights": {
+    "br_south": 0.18,
+    "us_pjm": 0.34,
+    "us_miso": 0.28,
+    "jp_tokyo": 0.2
+  },
+  "forecast": {
+    "sample_interval_s": 300.0,
+    "horizon_samples": 13,
+    "relative_error_amplitude": 0.12
+  },
+  "worker": {
+    "decision_timeout_s": 10.0,
+    "handshake_timeout_s": 15.0,
+    "episode_timeout_s": 120.0,
+    "max_actions_per_call": 4096,
+    "max_observation_bytes": 4000000,
+    "max_response_bytes": 4000000
+  }
+}

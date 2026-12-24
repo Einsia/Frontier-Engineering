@@ -1,0 +1,161 @@
+name: Carbon-aware LLM serving Linux isolation
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/carbon-aware-llm-serving.yml'
+      - 'benchmarks/ComputerSystems/CarbonAwareLLMServingScheduling/**'
+  push:
+    branches:
+      - 'feat/ComputerSystems/CarbonAwareLLMServingScheduling'
+    paths:
+      - '.github/workflows/carbon-aware-llm-serving.yml'
+      - 'benchmarks/ComputerSystems/CarbonAwareLLMServingScheduling/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-isolation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      TASK_ROOT: benchmarks/ComputerSystems/CarbonAwareLLMServingScheduling
+      EVIDENCE_DIR: ${{ github.workspace }}/ci-evidence
+      PYTHONNOUSERSITE: '1'
+      PYTHONUTF8: '1'
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Prepare evidence directory
+        run: mkdir -p "${EVIDENCE_DIR}"
+
+      - name: Install Linux sandbox dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y bubblewrap
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install uv
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Record Linux and bubblewrap environment
+        run: |
+          {
+            printf 'UTC_GENERATED_AT=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            uname -a
+            printf '\n--- /etc/os-release ---\n'
+            cat /etc/os-release
+            printf '\n--- python ---\n'
+            python --version
+            printf '\n--- bubblewrap ---\n'
+            command -v bwrap
+            bwrap --version
+          } | tee "${EVIDENCE_DIR}/environment.txt"
+          test -x "$(command -v bwrap)"
+
+      - name: Run full test suite with isolation probe
+        run: |
+          set -o pipefail
+          python -m unittest discover -s "${TASK_ROOT}/tests" -v 2>&1 | tee "${EVIDENCE_DIR}/unittest.log"
+          test -s "${EVIDENCE_DIR}/unittest.log"
+          ! grep -q 'test_secure_worker_blocks_protected_assets_and_escape_paths .* skipped' "${EVIDENCE_DIR}/unittest.log"
+          grep -q 'test_secure_worker_blocks_protected_assets_and_escape_paths .* ok' "${EVIDENCE_DIR}/unittest.log"
+          grep -q 'Ran 71 tests' "${EVIDENCE_DIR}/unittest.log"
+          grep -q 'test_secure_backend_is_required_by_default.*skipped' "${EVIDENCE_DIR}/unittest.log"
+
+      - name: Validate provenance
+        run: |
+          cd "${TASK_ROOT}"
+          python verification/validate_provenance.py | tee "${EVIDENCE_DIR}/provenance.log"
+
+      - name: Run isolated RoundRobin starter baseline
+        run: |
+          cd "${TASK_ROOT}"
+          python verification/evaluator.py scripts/init.py \
+            --metrics-out "${EVIDENCE_DIR}/starter-metrics.json" \
+            --artifacts-out "${EVIDENCE_DIR}/starter-artifacts.json" \
+            2>&1 | tee "${EVIDENCE_DIR}/starter.log"
+          python -c "import json, os, pathlib; a=json.loads(pathlib.Path(os.environ['EVIDENCE_DIR'], 'starter-artifacts.json').read_text()); assert a['worker_isolation'] == 'bubblewrap-af-unix'"
+          python -c "import json, os, pathlib; m=json.loads(pathlib.Path(os.environ['EVIDENCE_DIR'], 'starter-metrics.json').read_text()); assert m['valid'] == 1.0 and m['scenarios_valid'] == 20.0 and m['worker_failures'] == 0.0"
+
+      - name: Run isolated lowest-carbon baseline
+        run: |
+          cd "${TASK_ROOT}"
+          python verification/evaluator.py baseline/lowest_carbon_region.py \
+            --metrics-out "${EVIDENCE_DIR}/lowest-carbon-metrics.json" \
+            --artifacts-out "${EVIDENCE_DIR}/lowest-carbon-artifacts.json" \
+            2>&1 | tee "${EVIDENCE_DIR}/lowest-carbon.log"
+          python -c "import json, os, pathlib; a=json.loads(pathlib.Path(os.environ['EVIDENCE_DIR'], 'lowest-carbon-artifacts.json').read_text()); assert a['worker_isolation'] == 'bubblewrap-af-unix'"
+          python -c "import json, os, pathlib; m=json.loads(pathlib.Path(os.environ['EVIDENCE_DIR'], 'lowest-carbon-metrics.json').read_text()); assert m['valid'] == 1.0 and m['scenarios_valid'] == 20.0 and m['worker_failures'] == 0.0"
+
+      - name: Set up unified evaluation driver
+        run: |
+          bash init.sh </dev/null
+          source .venvs/frontier-eval-driver/bin/activate
+          python --version | tee -a "${EVIDENCE_DIR}/environment.txt"
+
+      - name: Run unified evaluation
+        run: |
+          set -o pipefail
+          source .venvs/frontier-eval-driver/bin/activate
+          python -m frontier_eval task=unified \
+            task.benchmark=ComputerSystems/CarbonAwareLLMServingScheduling \
+            algorithm.iterations=0 2>&1 | tee "${EVIDENCE_DIR}/unified.log"
+          latest=$(find runs -path '*/openevolve/history/*/metrics.json' -type f | sort | tail -n 1)
+          test -n "$latest"
+          cp "$latest" "${EVIDENCE_DIR}/unified-metrics.json"
+          python -c "import json, os, pathlib; m=json.loads(pathlib.Path(os.environ['EVIDENCE_DIR'], 'unified-metrics.json').read_text()); assert m['benchmark_returncode'] == 0.0 and m['valid'] == 1.0 and m['scenarios_valid'] == 20.0 and m['worker_failures'] == 0.0"
+
+      - name: Write evidence summary
+        if: always()
+        run: |
+          {
+            echo '## Carbon-aware Linux isolation evidence'
+            echo
+            echo "head_sha=${{ github.sha }}"
+            echo
+            echo '### environment'
+            echo '```'
+            cat "${EVIDENCE_DIR}/environment.txt" || true
+            echo '```'
+            echo '### unittest (tail)'
+            echo '```'
+            tail -n 12 "${EVIDENCE_DIR}/unittest.log" || true
+            echo '```'
+            echo '### provenance'
+            echo '```'
+            cat "${EVIDENCE_DIR}/provenance.log" || true
+            echo '```'
+            echo '### starter baseline'
+            echo '```'
+            cat "${EVIDENCE_DIR}/starter.log" || true
+            echo '```'
+            echo '### lowest-carbon baseline'
+            echo '```'
+            cat "${EVIDENCE_DIR}/lowest-carbon.log" || true
+            echo '```'
+            echo '### unified evaluation'
+            echo '```'
+            cat "${EVIDENCE_DIR}/unified.log" || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Linux isolation evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: carbon-aware-linux-isolation-${{ github.sha }}
+          path: ci-evidence/
+          if-no-files-found: error
+          retention-days: 30

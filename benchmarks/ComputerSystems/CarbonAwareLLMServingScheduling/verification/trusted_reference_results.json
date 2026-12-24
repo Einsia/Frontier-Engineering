@@ -1,0 +1,1208 @@
+{
+  "input_sha256": "263d68dd02437620b603b9cc1df5bce88529e4cdc30a66bd2548ac01f4eb9d81",
+  "generator": "verification/generate_reference_cache.py",
+  "policy_note": "RoundRobin reference only. Region order is lexicographically sorted, matching the upstream Carbon-SLO round_robin.py pointer behavior.",
+  "metrics_note": "The cache stores deterministic per-episode accounting only. Carbon savings are always recomputed against the candidate workload.",
+  "scenarios": {
+    "dev_base": {
+      "round_robin": {
+        "scenario_id": "dev_base",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2464,
+        "requests_completed": 2464,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 316.528756,
+        "work_attributable_carbon_g": 112.383022,
+        "grid_energy_kwh": 1.05266301,
+        "active_energy_kwh": 0.340468685,
+        "idle_energy_kwh": 0.616497688,
+        "ttft_p50_ms": 207.677742,
+        "ttft_p90_ms": 1366.352607,
+        "ttft_p99_ms": 3943.623441,
+        "tpot_p99_ms": 14.933833,
+        "ttft_violations": 92,
+        "tpot_violations": 0,
+        "either_slo_violations": 92,
+        "ttft_slo_violation_fraction": 0.037337662,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.037337662,
+        "max_wait_violations": 0,
+        "decision_calls": 154,
+        "actions_received": 2464,
+        "mean_ttft_ms": 448.104741,
+        "mean_tpot_ms": 14.736346,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.05381841768591315,
+            "idle_energy_kwh": 0.09457182262502577,
+            "operational_carbon_g": 10.564330333190034,
+            "work_attributable_carbon_g": 3.8159047849175542,
+            "completed_requests": 616
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.10459689910549201,
+            "idle_energy_kwh": 0.1896727027108005,
+            "operational_carbon_g": 101.3611862835362,
+            "work_attributable_carbon_g": 35.90545872737778,
+            "completed_requests": 616
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.10468311342596208,
+            "idle_energy_kwh": 0.18965014797260174,
+            "operational_carbon_g": 113.47755737745896,
+            "work_attributable_carbon_g": 40.45134657669325,
+            "completed_requests": 616
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.07737025492476961,
+            "idle_energy_kwh": 0.1426030143873035,
+            "operational_carbon_g": 91.12568249118897,
+            "work_attributable_carbon_g": 32.21031195892794,
+            "completed_requests": 616
+          }
+        }
+      }
+    },
+    "dev_brazil_green": {
+      "round_robin": {
+        "scenario_id": "dev_brazil_green",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 3168,
+        "requests_completed": 3168,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 291.30039,
+        "work_attributable_carbon_g": 88.305524,
+        "grid_energy_kwh": 1.001817852,
+        "active_energy_kwh": 0.277826766,
+        "idle_energy_kwh": 0.632916736,
+        "ttft_p50_ms": 204.855646,
+        "ttft_p90_ms": 459.565919,
+        "ttft_p99_ms": 4289.149182,
+        "tpot_p99_ms": 14.934265,
+        "ttft_violations": 61,
+        "tpot_violations": 0,
+        "either_slo_violations": 61,
+        "ttft_slo_violation_fraction": 0.019255051,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.019255051,
+        "max_wait_violations": 0,
+        "decision_calls": 198,
+        "actions_received": 3168,
+        "mean_ttft_ms": 336.770031,
+        "mean_tpot_ms": 14.72955,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.04405681785072517,
+            "idle_energy_kwh": 0.09712551195819019,
+            "operational_carbon_g": 10.386632722145812,
+            "work_attributable_carbon_g": 3.240457242132753,
+            "completed_requests": 792
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.08537846563565943,
+            "idle_energy_kwh": 0.194713037037888,
+            "operational_carbon_g": 92.08023023405981,
+            "work_attributable_carbon_g": 28.097146720326002,
+            "completed_requests": 792
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.08511474458774161,
+            "idle_energy_kwh": 0.19478198940450733,
+            "operational_carbon_g": 99.62281529234612,
+            "work_attributable_carbon_g": 30.200434445637413,
+            "completed_requests": 792
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.06327673839626981,
+            "idle_energy_kwh": 0.14629619722443724,
+            "operational_carbon_g": 89.21071188007102,
+            "work_attributable_carbon_g": 26.76748519895597,
+            "completed_requests": 792
+          }
+        }
+      }
+    },
+    "dev_pjm_peak": {
+      "round_robin": {
+        "scenario_id": "dev_pjm_peak",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 3680,
+        "requests_completed": 3680,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 324.686431,
+        "work_attributable_carbon_g": 135.066927,
+        "grid_energy_kwh": 1.12562355,
+        "active_energy_kwh": 0.42966839,
+        "idle_energy_kwh": 0.593625747,
+        "ttft_p50_ms": 210.162479,
+        "ttft_p90_ms": 1184.679654,
+        "ttft_p99_ms": 3152.158162,
+        "tpot_p99_ms": 14.923629,
+        "ttft_violations": 45,
+        "tpot_violations": 0,
+        "either_slo_violations": 45,
+        "ttft_slo_violation_fraction": 0.012228261,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.012228261,
+        "max_wait_violations": 0,
+        "decision_calls": 230,
+        "actions_received": 3680,
+        "mean_ttft_ms": 396.730621,
+        "mean_tpot_ms": 14.740177,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.0680595517582747,
+            "idle_energy_kwh": 0.09095443597036187,
+            "operational_carbon_g": 11.129463659972728,
+            "work_attributable_carbon_g": 4.765635677570223,
+            "completed_requests": 920
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.1325365136647601,
+            "idle_energy_kwh": 0.18248410481118904,
+            "operational_carbon_g": 93.52957693294722,
+            "work_attributable_carbon_g": 39.24223961077926,
+            "completed_requests": 920
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.1322009741228112,
+            "idle_energy_kwh": 0.18257204833763968,
+            "operational_carbon_g": 105.36812220956325,
+            "work_attributable_carbon_g": 43.90592439042012,
+            "completed_requests": 920
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.09687135029601193,
+            "idle_energy_kwh": 0.1376151575089782,
+            "operational_carbon_g": 114.65926789455743,
+            "work_attributable_carbon_g": 47.15312685940798,
+            "completed_requests": 920
+          }
+        }
+      }
+    },
+    "dev_miso_dirty": {
+      "round_robin": {
+        "scenario_id": "dev_miso_dirty",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2928,
+        "requests_completed": 2928,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 294.631241,
+        "work_attributable_carbon_g": 80.854948,
+        "grid_energy_kwh": 0.974565871,
+        "active_energy_kwh": 0.244646159,
+        "idle_energy_kwh": 0.641322815,
+        "ttft_p50_ms": 185.647399,
+        "ttft_p90_ms": 696.368184,
+        "ttft_p99_ms": 2986.131716,
+        "tpot_p99_ms": 14.915086,
+        "ttft_violations": 29,
+        "tpot_violations": 0,
+        "either_slo_violations": 29,
+        "ttft_slo_violation_fraction": 0.009904372,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.009904372,
+        "max_wait_violations": 0,
+        "decision_calls": 183,
+        "actions_received": 2928,
+        "mean_ttft_ms": 323.752351,
+        "mean_tpot_ms": 14.718549,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.03866360477275418,
+            "idle_energy_kwh": 0.09847256797252091,
+            "operational_carbon_g": 8.802635131998704,
+            "work_attributable_carbon_g": 2.5074156895980844,
+            "completed_requests": 732
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.07520165675776566,
+            "idle_energy_kwh": 0.19730400396983785,
+            "operational_carbon_g": 75.65064780465559,
+            "work_attributable_carbon_g": 20.706247698884837,
+            "completed_requests": 732
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.07518612575759631,
+            "idle_energy_kwh": 0.19730809690745363,
+            "operational_carbon_g": 97.25283294943326,
+            "work_attributable_carbon_g": 26.880755891967656,
+            "completed_requests": 732
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.0555947717577488,
+            "idle_energy_kwh": 0.14823814603765711,
+            "operational_carbon_g": 112.92512537860316,
+            "work_attributable_carbon_g": 30.760528961010728,
+            "completed_requests": 732
+          }
+        }
+      }
+    },
+    "dev_tokyo_dirty": {
+      "round_robin": {
+        "scenario_id": "dev_tokyo_dirty",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 3216,
+        "requests_completed": 3216,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 320.632784,
+        "work_attributable_carbon_g": 85.729178,
+        "grid_energy_kwh": 0.969172157,
+        "active_energy_kwh": 0.237832348,
+        "idle_energy_kwh": 0.643233249,
+        "ttft_p50_ms": 172.41257,
+        "ttft_p90_ms": 326.350697,
+        "ttft_p99_ms": 2824.907499,
+        "tpot_p99_ms": 14.875014,
+        "ttft_violations": 32,
+        "tpot_violations": 0,
+        "either_slo_violations": 32,
+        "ttft_slo_violation_fraction": 0.009950249,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.009950249,
+        "max_wait_violations": 0,
+        "decision_calls": 201,
+        "actions_received": 3216,
+        "mean_ttft_ms": 245.539922,
+        "mean_tpot_ms": 14.719496,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.03763667599211562,
+            "idle_energy_kwh": 0.09876479536507102,
+            "operational_carbon_g": 7.5220273403498785,
+            "work_attributable_carbon_g": 2.1053560309063557,
+            "completed_requests": 804
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.07286990212241985,
+            "idle_energy_kwh": 0.19795107461409162,
+            "operational_carbon_g": 79.83409741228256,
+            "work_attributable_carbon_g": 21.24412578811582,
+            "completed_requests": 804
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.07287442345527387,
+            "idle_energy_kwh": 0.1979499166824771,
+            "operational_carbon_g": 115.28563806417522,
+            "work_attributable_carbon_g": 30.842042369376706,
+            "completed_requests": 804
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.054451346795724546,
+            "idle_energy_kwh": 0.1485674621993464,
+            "operational_carbon_g": 117.9910209000995,
+            "work_attributable_carbon_g": 31.537653436821557,
+            "completed_requests": 804
+          }
+        }
+      }
+    },
+    "dev_burst": {
+      "round_robin": {
+        "scenario_id": "dev_burst",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2040,
+        "requests_completed": 2040,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 214.180312,
+        "work_attributable_carbon_g": 63.140035,
+        "grid_energy_kwh": 0.763233118,
+        "active_energy_kwh": 0.204728942,
+        "idle_energy_kwh": 0.489119347,
+        "ttft_p50_ms": 194.230279,
+        "ttft_p90_ms": 601.014598,
+        "ttft_p99_ms": 4175.594935,
+        "tpot_p99_ms": 14.946749,
+        "ttft_violations": 36,
+        "tpot_violations": 0,
+        "either_slo_violations": 36,
+        "ttft_slo_violation_fraction": 0.017647059,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.017647059,
+        "max_wait_violations": 0,
+        "decision_calls": 170,
+        "actions_received": 2040,
+        "mean_ttft_ms": 357.403978,
+        "mean_tpot_ms": 14.728353,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.04132542294997495,
+            "idle_energy_kwh": 0.09776094496499729,
+            "operational_carbon_g": 9.618976945576362,
+            "work_attributable_carbon_g": 2.8600327020393475,
+            "completed_requests": 510
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.061051227306087676,
+            "idle_energy_kwh": 0.14679568486261493,
+            "operational_carbon_g": 66.21589236451683,
+            "work_attributable_carbon_g": 19.534779525960488,
+            "completed_requests": 510
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.06105122030914586,
+            "idle_energy_kwh": 0.1467956861082382,
+            "operational_carbon_g": 74.50285388967403,
+            "work_attributable_carbon_g": 21.846103679906122,
+            "completed_requests": 510
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.04130107111515757,
+            "idle_energy_kwh": 0.09776703122420663,
+            "operational_carbon_g": 63.84258895814911,
+            "work_attributable_carbon_g": 18.899118687825077,
+            "completed_requests": 510
+          }
+        }
+      }
+    },
+    "dev_tight": {
+      "round_robin": {
+        "scenario_id": "dev_tight",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 1344,
+        "requests_completed": 1344,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 203.000028,
+        "work_attributable_carbon_g": 71.086659,
+        "grid_energy_kwh": 0.564901183,
+        "active_energy_kwh": 0.181036157,
+        "idle_energy_kwh": 0.332510372,
+        "ttft_p50_ms": 205.610398,
+        "ttft_p90_ms": 1002.017568,
+        "ttft_p99_ms": 3386.252525,
+        "tpot_p99_ms": 14.915064,
+        "ttft_violations": 31,
+        "tpot_violations": 0,
+        "either_slo_violations": 31,
+        "ttft_slo_violation_fraction": 0.023065476,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.023065476,
+        "max_wait_violations": 0,
+        "decision_calls": 168,
+        "actions_received": 1344,
+        "mean_ttft_ms": 376.238589,
+        "mean_tpot_ms": 14.717432,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.02648999545546303,
+            "idle_energy_kwh": 0.047392291908645356,
+            "operational_carbon_g": 3.7329078398014137,
+            "work_attributable_carbon_g": 1.3579837436254518,
+            "completed_requests": 336
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.05165200831512188,
+            "idle_energy_kwh": 0.09500359632959027,
+            "operational_carbon_g": 44.698585942134855,
+            "work_attributable_carbon_g": 15.70463257872388,
+            "completed_requests": 336
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.05139825246678209,
+            "idle_energy_kwh": 0.09507007689977574,
+            "operational_carbon_g": 67.42027973510584,
+            "work_attributable_carbon_g": 23.40895244735407,
+            "completed_requests": 336
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.051495901250338594,
+            "idle_energy_kwh": 0.09504440697889603,
+            "operational_carbon_g": 87.14825475520475,
+            "work_attributable_carbon_g": 30.61509011370822,
+            "completed_requests": 336
+          }
+        }
+      }
+    },
+    "dev_forecast_error": {
+      "round_robin": {
+        "scenario_id": "dev_forecast_error",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 5744,
+        "requests_completed": 5744,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 376.331166,
+        "work_attributable_carbon_g": 125.506268,
+        "grid_energy_kwh": 1.033025589,
+        "active_energy_kwh": 0.31563598,
+        "idle_energy_kwh": 0.623478192,
+        "ttft_p50_ms": 168.51983,
+        "ttft_p90_ms": 322.532808,
+        "ttft_p99_ms": 2243.902483,
+        "tpot_p99_ms": 14.92693,
+        "ttft_violations": 12,
+        "tpot_violations": 0,
+        "either_slo_violations": 12,
+        "ttft_slo_violation_fraction": 0.002089136,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.002089136,
+        "max_wait_violations": 0,
+        "decision_calls": 359,
+        "actions_received": 5744,
+        "mean_ttft_ms": 228.12001,
+        "mean_tpot_ms": 14.720492,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.05022184102936389,
+            "idle_energy_kwh": 0.09560023140035927,
+            "operational_carbon_g": 5.843868527363204,
+            "work_attributable_carbon_g": 2.031500780035466,
+            "completed_requests": 1436
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.09646188096210241,
+            "idle_energy_kwh": 0.19194211859210844,
+            "operational_carbon_g": 100.65563862719219,
+            "work_attributable_carbon_g": 33.60007983943167,
+            "completed_requests": 1436
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.09655881319669907,
+            "idle_energy_kwh": 0.19191720628420544,
+            "operational_carbon_g": 146.30243367518057,
+            "work_attributable_carbon_g": 48.78274577477134,
+            "completed_requests": 1436
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.07239344507462997,
+            "idle_energy_kwh": 0.14401863555275915,
+            "operational_carbon_g": 123.52922470815557,
+            "work_attributable_carbon_g": 41.091941565798585,
+            "completed_requests": 1436
+          }
+        }
+      }
+    },
+    "dev_long_prompt": {
+      "round_robin": {
+        "scenario_id": "dev_long_prompt",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2768,
+        "requests_completed": 2768,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 394.812702,
+        "work_attributable_carbon_g": 138.904188,
+        "grid_energy_kwh": 1.049255182,
+        "active_energy_kwh": 0.336311366,
+        "idle_energy_kwh": 0.617556981,
+        "ttft_p50_ms": 205.006359,
+        "ttft_p90_ms": 539.651567,
+        "ttft_p99_ms": 4538.063079,
+        "tpot_p99_ms": 14.923399,
+        "ttft_violations": 74,
+        "tpot_violations": 0,
+        "either_slo_violations": 74,
+        "ttft_slo_violation_fraction": 0.026734104,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.026734104,
+        "max_wait_violations": 0,
+        "decision_calls": 173,
+        "actions_received": 2768,
+        "mean_ttft_ms": 399.771428,
+        "mean_tpot_ms": 14.727819,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.05293194537652479,
+            "idle_energy_kwh": 0.09479454952291635,
+            "operational_carbon_g": 4.458041569904315,
+            "work_attributable_carbon_g": 1.6067459817231553,
+            "completed_requests": 692
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.10311922275511884,
+            "idle_energy_kwh": 0.19005390880338888,
+            "operational_carbon_g": 111.47742353492109,
+            "work_attributable_carbon_g": 39.19443672927832,
+            "completed_requests": 692
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.10314028671625616,
+            "idle_energy_kwh": 0.1900483914457991,
+            "operational_carbon_g": 156.80680551108793,
+            "work_attributable_carbon_g": 55.1006198557571,
+            "completed_requests": 692
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.07711991144452678,
+            "idle_energy_kwh": 0.1426601308524604,
+            "operational_carbon_g": 122.07043151234376,
+            "work_attributable_carbon_g": 43.00238575944539,
+            "completed_requests": 692
+          }
+        }
+      }
+    },
+    "dev_low_gap": {
+      "round_robin": {
+        "scenario_id": "dev_low_gap",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2336,
+        "requests_completed": 2336,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 392.738972,
+        "work_attributable_carbon_g": 144.69085,
+        "grid_energy_kwh": 1.067556316,
+        "active_energy_kwh": 0.358786277,
+        "idle_energy_kwh": 0.611719465,
+        "ttft_p50_ms": 209.610398,
+        "ttft_p90_ms": 1485.786579,
+        "ttft_p99_ms": 8185.859086,
+        "tpot_p99_ms": 15.00462,
+        "ttft_violations": 120,
+        "tpot_violations": 0,
+        "either_slo_violations": 120,
+        "ttft_slo_violation_fraction": 0.051369863,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.051369863,
+        "max_wait_violations": 0,
+        "decision_calls": 146,
+        "actions_received": 2336,
+        "mean_ttft_ms": 608.570582,
+        "mean_tpot_ms": 14.743475,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.05668987691124897,
+            "idle_energy_kwh": 0.09382427244845777,
+            "operational_carbon_g": 4.5355907741899735,
+            "work_attributable_carbon_g": 1.7075170939757824,
+            "completed_requests": 584
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.11048961381698,
+            "idle_energy_kwh": 0.18813436154217641,
+            "operational_carbon_g": 116.50374787073162,
+            "work_attributable_carbon_g": 43.151787792807,
+            "completed_requests": 584
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.1104985837289765,
+            "idle_energy_kwh": 0.18813201385791414,
+            "operational_carbon_g": 154.3139411437487,
+            "work_attributable_carbon_g": 56.975196121140776,
+            "completed_requests": 584
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.08110820230577495,
+            "idle_energy_kwh": 0.14162881700537927,
+            "operational_carbon_g": 117.38569190213762,
+            "work_attributable_carbon_g": 42.856348851597794,
+            "completed_requests": 584
+          }
+        }
+      }
+    },
+    "dev_evening": {
+      "round_robin": {
+        "scenario_id": "dev_evening",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2176,
+        "requests_completed": 2176,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 375.239824,
+        "work_attributable_carbon_g": 120.049465,
+        "grid_energy_kwh": 1.016690083,
+        "active_energy_kwh": 0.296394675,
+        "idle_energy_kwh": 0.627869037,
+        "ttft_p50_ms": 208.549441,
+        "ttft_p90_ms": 873.773687,
+        "ttft_p99_ms": 4392.471035,
+        "tpot_p99_ms": 15.064807,
+        "ttft_violations": 48,
+        "tpot_violations": 0,
+        "either_slo_violations": 48,
+        "ttft_slo_violation_fraction": 0.022058824,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.022058824,
+        "max_wait_violations": 0,
+        "decision_calls": 136,
+        "actions_received": 2176,
+        "mean_ttft_ms": 382.324958,
+        "mean_tpot_ms": 14.741931,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.0467315059399887,
+            "idle_energy_kwh": 0.09638683012210245,
+            "operational_carbon_g": 3.935617621015674,
+            "work_attributable_carbon_g": 1.2539292018962742,
+            "completed_requests": 544
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.09097110562859212,
+            "idle_energy_kwh": 0.19319729285990742,
+            "operational_carbon_g": 115.55168937770243,
+            "work_attributable_carbon_g": 36.95867830725942,
+            "completed_requests": 544
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.09097107461703338,
+            "idle_energy_kwh": 0.1931972983804022,
+            "operational_carbon_g": 148.44792777493802,
+            "work_attributable_carbon_g": 47.740242772889,
+            "completed_requests": 544
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.0677209887865732,
+            "idle_energy_kwh": 0.1450876152567195,
+            "operational_carbon_g": 107.30458908902358,
+            "work_attributable_carbon_g": 34.09661508974633,
+            "completed_requests": 544
+          }
+        }
+      }
+    },
+    "dev_high_ci_gap": {
+      "round_robin": {
+        "scenario_id": "dev_high_ci_gap",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2472,
+        "requests_completed": 2472,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 286.653562,
+        "work_attributable_carbon_g": 114.464816,
+        "grid_energy_kwh": 0.847089075,
+        "active_energy_kwh": 0.307503443,
+        "idle_energy_kwh": 0.462577534,
+        "ttft_p50_ms": 210.898093,
+        "ttft_p90_ms": 1527.725829,
+        "ttft_p99_ms": 5194.334746,
+        "tpot_p99_ms": 14.947902,
+        "ttft_violations": 54,
+        "tpot_violations": 0,
+        "either_slo_violations": 54,
+        "ttft_slo_violation_fraction": 0.02184466,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.02184466,
+        "max_wait_violations": 0,
+        "decision_calls": 206,
+        "actions_received": 2472,
+        "mean_ttft_ms": 504.10899,
+        "mean_tpot_ms": 14.74054,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.061896289348506106,
+            "idle_energy_kwh": 0.09246557973527,
+            "operational_carbon_g": 6.012296360492826,
+            "work_attributable_carbon_g": 2.3816013922345376,
+            "completed_requests": 618
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.09197545136606072,
+            "idle_energy_kwh": 0.1387918063720316,
+            "operational_carbon_g": 94.18083963511545,
+            "work_attributable_carbon_g": 37.37344951769964,
+            "completed_requests": 618
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.09160370591690177,
+            "idle_energy_kwh": 0.13888905134184415,
+            "operational_carbon_g": 116.80984772266979,
+            "work_attributable_carbon_g": 46.47053312132056,
+            "completed_requests": 618
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.0620279963357067,
+            "idle_energy_kwh": 0.09243109693412697,
+            "operational_carbon_g": 69.65057870663257,
+            "work_attributable_carbon_g": 28.23923174878097,
+            "completed_requests": 618
+          }
+        }
+      }
+    },
+    "holdout_a": {
+      "round_robin": {
+        "scenario_id": "holdout_a",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2752,
+        "requests_completed": 2752,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 308.010566,
+        "work_attributable_carbon_g": 109.167268,
+        "grid_energy_kwh": 1.051995125,
+        "active_energy_kwh": 0.339602315,
+        "idle_energy_kwh": 0.616756889,
+        "ttft_p50_ms": 206.064675,
+        "ttft_p90_ms": 903.931176,
+        "ttft_p99_ms": 5079.487644,
+        "tpot_p99_ms": 14.928008,
+        "ttft_violations": 69,
+        "tpot_violations": 0,
+        "either_slo_violations": 69,
+        "ttft_slo_violation_fraction": 0.025072674,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.025072674,
+        "max_wait_violations": 0,
+        "decision_calls": 172,
+        "actions_received": 2752,
+        "mean_ttft_ms": 395.862595,
+        "mean_tpot_ms": 14.732352,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.05365478505276739,
+            "idle_energy_kwh": 0.09461931960205362,
+            "operational_carbon_g": 10.500798448468913,
+            "work_attributable_carbon_g": 3.793095643348549,
+            "completed_requests": 688
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.10436915515144764,
+            "idle_energy_kwh": 0.18974280813013197,
+            "operational_carbon_g": 94.93217076297687,
+            "work_attributable_carbon_g": 34.04011138546439,
+            "completed_requests": 688
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.10436916102237395,
+            "idle_energy_kwh": 0.18974280708504696,
+            "operational_carbon_g": 104.9250481147933,
+            "work_attributable_carbon_g": 37.51340757673666,
+            "completed_requests": 688
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.07720921423893773,
+            "idle_energy_kwh": 0.14265195428416388,
+            "operational_carbon_g": 97.65254874652102,
+            "work_attributable_carbon_g": 33.82065320356892,
+            "completed_requests": 688
+          }
+        }
+      }
+    },
+    "holdout_b": {
+      "round_robin": {
+        "scenario_id": "holdout_b",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2976,
+        "requests_completed": 2976,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 194.502168,
+        "work_attributable_carbon_g": 86.808513,
+        "grid_energy_kwh": 0.624898848,
+        "active_energy_kwh": 0.254325578,
+        "idle_energy_kwh": 0.313764283,
+        "ttft_p50_ms": 163.157219,
+        "ttft_p90_ms": 507.71675,
+        "ttft_p99_ms": 3005.495909,
+        "tpot_p99_ms": 14.890067,
+        "ttft_violations": 31,
+        "tpot_violations": 0,
+        "either_slo_violations": 31,
+        "ttft_slo_violation_fraction": 0.010416667,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.010416667,
+        "max_wait_violations": 0,
+        "decision_calls": 372,
+        "actions_received": 2976,
+        "mean_ttft_ms": 304.188029,
+        "mean_tpot_ms": 14.708508,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.03721154907788892,
+            "idle_energy_kwh": 0.04467456293283972,
+            "operational_carbon_g": 5.4163816574094374,
+            "work_attributable_carbon_g": 2.461342765142685,
+            "completed_requests": 744
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.07262161021283507,
+            "idle_energy_kwh": 0.08963106080879535,
+            "operational_carbon_g": 45.42152163303784,
+            "work_attributable_carbon_g": 20.510480941124687,
+            "completed_requests": 744
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.07223080139280294,
+            "idle_energy_kwh": 0.08973316133744767,
+            "operational_carbon_g": 56.118163617718174,
+            "work_attributable_carbon_g": 25.12403789440573,
+            "completed_requests": 744
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.07226161741448965,
+            "idle_energy_kwh": 0.08972549830167294,
+            "operational_carbon_g": 87.54610091663261,
+            "work_attributable_carbon_g": 38.712651592287024,
+            "completed_requests": 744
+          }
+        }
+      }
+    },
+    "holdout_c": {
+      "round_robin": {
+        "scenario_id": "holdout_c",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 7512,
+        "requests_completed": 7512,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 229.700042,
+        "work_attributable_carbon_g": 52.91367,
+        "grid_energy_kwh": 0.719468975,
+        "active_energy_kwh": 0.151175608,
+        "idle_energy_kwh": 0.502887096,
+        "ttft_p50_ms": 143.653617,
+        "ttft_p90_ms": 296.206755,
+        "ttft_p99_ms": 885.654355,
+        "tpot_p99_ms": 14.88124,
+        "ttft_violations": 28,
+        "tpot_violations": 0,
+        "either_slo_violations": 28,
+        "ttft_slo_violation_fraction": 0.00372737,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.00372737,
+        "max_wait_violations": 0,
+        "decision_calls": 626,
+        "actions_received": 7512,
+        "mean_ttft_ms": 173.085567,
+        "mean_tpot_ms": 14.685063,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.03049293641078654,
+            "idle_energy_kwh": 0.10054235301065068,
+            "operational_carbon_g": 6.9466610100638855,
+            "work_attributable_carbon_g": 1.6410744732744587,
+            "completed_requests": 1878
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.04507148452945049,
+            "idle_energy_kwh": 0.15090735017874576,
+            "operational_carbon_g": 58.65571846690396,
+            "work_attributable_carbon_g": 13.267354952463156,
+            "completed_requests": 1878
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.045129305498029675,
+            "idle_energy_kwh": 0.15089211967804347,
+            "operational_carbon_g": 86.76852800130952,
+            "work_attributable_carbon_g": 20.04476802641356,
+            "completed_requests": 1878
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.03048188204576426,
+            "idle_energy_kwh": 0.10054527360635251,
+            "operational_carbon_g": 77.3291348775308,
+            "work_attributable_carbon_g": 17.960472229064923,
+            "completed_requests": 1878
+          }
+        }
+      }
+    },
+    "holdout_d": {
+      "round_robin": {
+        "scenario_id": "holdout_d",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 4464,
+        "requests_completed": 4464,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 327.556633,
+        "work_attributable_carbon_g": 57.071465,
+        "grid_energy_kwh": 0.891470225,
+        "active_energy_kwh": 0.142848147,
+        "idle_energy_kwh": 0.66757933,
+        "ttft_p50_ms": 144.59548,
+        "ttft_p90_ms": 296.681917,
+        "ttft_p99_ms": 1098.521041,
+        "tpot_p99_ms": 14.807456,
+        "ttft_violations": 2,
+        "tpot_violations": 0,
+        "either_slo_violations": 2,
+        "ttft_slo_violation_fraction": 0.000448029,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.000448029,
+        "max_wait_violations": 0,
+        "decision_calls": 279,
+        "actions_received": 4464,
+        "mean_ttft_ms": 163.165567,
+        "mean_tpot_ms": 14.688039,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.022415057537927146,
+            "idle_energy_kwh": 0.10264100851692966,
+            "operational_carbon_g": 5.114516710849092,
+            "work_attributable_carbon_g": 0.9516760674644419,
+            "completed_requests": 1116
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.043884160985162596,
+            "idle_energy_kwh": 0.20539641101407155,
+            "operational_carbon_g": 83.63115196438997,
+            "work_attributable_carbon_g": 14.752763985148489,
+            "completed_requests": 1116
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.04368949739865021,
+            "idle_energy_kwh": 0.20544736977325798,
+            "operational_carbon_g": 126.82313821484357,
+            "work_attributable_carbon_g": 21.52738371721628,
+            "completed_requests": 1116
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.03285943131796281,
+            "idle_energy_kwh": 0.1540945410833991,
+            "operational_carbon_g": 111.98782648257244,
+            "work_attributable_carbon_g": 19.83964075600487,
+            "completed_requests": 1116
+          }
+        }
+      }
+    },
+    "holdout_e": {
+      "round_robin": {
+        "scenario_id": "holdout_e",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 13584,
+        "requests_completed": 13584,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 434.930554,
+        "work_attributable_carbon_g": 192.553426,
+        "grid_energy_kwh": 1.165595572,
+        "active_energy_kwh": 0.474778331,
+        "idle_energy_kwh": 0.584854007,
+        "ttft_p50_ms": 205.677122,
+        "ttft_p90_ms": 365.915298,
+        "ttft_p99_ms": 3593.987455,
+        "tpot_p99_ms": 15.207513,
+        "ttft_violations": 176,
+        "tpot_violations": 0,
+        "either_slo_violations": 176,
+        "ttft_slo_violation_fraction": 0.012956419,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.012956419,
+        "max_wait_violations": 0,
+        "decision_calls": 849,
+        "actions_received": 13584,
+        "mean_ttft_ms": 299.831669,
+        "mean_tpot_ms": 14.758321,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.0788303804651373,
+            "idle_energy_kwh": 0.08882517055882212,
+            "operational_carbon_g": 5.424709118798551,
+            "work_attributable_carbon_g": 2.5483168572949055,
+            "completed_requests": 3396
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.14327281045760443,
+            "idle_energy_kwh": 0.1804751813754719,
+            "operational_carbon_g": 120.97456669496599,
+            "work_attributable_carbon_g": 53.18905169815986,
+            "completed_requests": 3396
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.14446600523771058,
+            "idle_energy_kwh": 0.18016290719713737,
+            "operational_carbon_g": 172.24202219974444,
+            "work_attributable_carbon_g": 76.44701353182056,
+            "completed_requests": 3396
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.10820913479573117,
+            "idle_energy_kwh": 0.13539074833154277,
+            "operational_carbon_g": 136.2892564096813,
+            "work_attributable_carbon_g": 60.36904395400637,
+            "completed_requests": 3396
+          }
+        }
+      }
+    },
+    "holdout_f": {
+      "round_robin": {
+        "scenario_id": "holdout_f",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 2344,
+        "requests_completed": 2344,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 236.806798,
+        "work_attributable_carbon_g": 97.945904,
+        "grid_energy_kwh": 0.604849959,
+        "active_energy_kwh": 0.228911672,
+        "idle_energy_kwh": 0.320951927,
+        "ttft_p50_ms": 237.138651,
+        "ttft_p90_ms": 430.959033,
+        "ttft_p99_ms": 2538.512394,
+        "tpot_p99_ms": 14.981167,
+        "ttft_violations": 16,
+        "tpot_violations": 0,
+        "either_slo_violations": 16,
+        "ttft_slo_violation_fraction": 0.006825939,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.006825939,
+        "max_wait_violations": 0,
+        "decision_calls": 293,
+        "actions_received": 2344,
+        "mean_ttft_ms": 298.507762,
+        "mean_tpot_ms": 14.781696,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.034644690283113365,
+            "idle_energy_kwh": 0.045496693351186585,
+            "operational_carbon_g": 1.653811624945786,
+            "work_attributable_carbon_g": 0.7115234539052978,
+            "completed_requests": 586
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.06482187568036274,
+            "idle_energy_kwh": 0.09180110742720614,
+            "operational_carbon_g": 63.61068350719589,
+            "work_attributable_carbon_g": 26.297846358640115,
+            "completed_requests": 586
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.06482184532710551,
+            "idle_energy_kwh": 0.09180111283033364,
+            "operational_carbon_g": 85.94784190451199,
+            "work_attributable_carbon_g": 35.18509936710234,
+            "completed_requests": 586
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.06462326070150096,
+            "idle_energy_kwh": 0.09185301328300531,
+            "operational_carbon_g": 85.5944613144984,
+            "work_attributable_carbon_g": 35.75143500936245,
+            "completed_requests": 586
+          }
+        }
+      }
+    },
+    "holdout_g": {
+      "round_robin": {
+        "scenario_id": "holdout_g",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 3780,
+        "requests_completed": 3780,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 340.400782,
+        "work_attributable_carbon_g": 174.886231,
+        "grid_energy_kwh": 0.96482657,
+        "active_energy_kwh": 0.450660892,
+        "idle_energy_kwh": 0.426454171,
+        "ttft_p50_ms": 254.761594,
+        "ttft_p90_ms": 1714.567526,
+        "ttft_p99_ms": 6580.674393,
+        "tpot_p99_ms": 15.05033,
+        "ttft_violations": 136,
+        "tpot_violations": 0,
+        "either_slo_violations": 136,
+        "ttft_slo_violation_fraction": 0.035978836,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.035978836,
+        "max_wait_violations": 0,
+        "decision_calls": 315,
+        "actions_received": 3780,
+        "mean_ttft_ms": 591.277895,
+        "mean_tpot_ms": 14.793534,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.09169649246364285,
+            "idle_energy_kwh": 0.08499976352170704,
+            "operational_carbon_g": 4.461294905430423,
+            "work_attributable_carbon_g": 2.3009751106427045,
+            "completed_requests": 945
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.1339417865401869,
+            "idle_energy_kwh": 0.12814671719966417,
+            "operational_carbon_g": 107.54178238329865,
+            "work_attributable_carbon_g": 55.08838471503983,
+            "completed_requests": 945
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.133849930126363,
+            "idle_energy_kwh": 0.12817070244915985,
+            "operational_carbon_g": 137.44721069558042,
+            "work_attributable_carbon_g": 70.0645440606606,
+            "completed_requests": 945
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.09117268336886244,
+            "idle_energy_kwh": 0.08513698752159801,
+            "operational_carbon_g": 90.95049425028003,
+            "work_attributable_carbon_g": 47.43232748240508,
+            "completed_requests": 945
+          }
+        }
+      }
+    },
+    "holdout_h": {
+      "round_robin": {
+        "scenario_id": "holdout_h",
+        "valid": true,
+        "failure_reason": "",
+        "requests_total": 7896,
+        "requests_completed": 7896,
+        "completion_rate": 1.0,
+        "operational_carbon_g": 370.163497,
+        "work_attributable_carbon_g": 233.761892,
+        "grid_energy_kwh": 1.127289456,
+        "active_energy_kwh": 0.647626379,
+        "idle_energy_kwh": 0.377182217,
+        "ttft_p50_ms": 235.932786,
+        "ttft_p90_ms": 669.890368,
+        "ttft_p99_ms": 6780.761011,
+        "tpot_p99_ms": 15.443976,
+        "ttft_violations": 361,
+        "tpot_violations": 0,
+        "either_slo_violations": 361,
+        "ttft_slo_violation_fraction": 0.045719352,
+        "tpot_slo_violation_fraction": 0.0,
+        "either_slo_violation_fraction": 0.045719352,
+        "max_wait_violations": 0,
+        "decision_calls": 658,
+        "actions_received": 7896,
+        "mean_ttft_ms": 513.37281,
+        "mean_tpot_ms": 14.814362,
+        "per_region": {
+          "br_south": {
+            "active_energy_kwh": 0.13218170902204748,
+            "idle_energy_kwh": 0.07495962839073392,
+            "operational_carbon_g": 10.12135051747575,
+            "work_attributable_carbon_g": 6.386107664777225,
+            "completed_requests": 1974
+          },
+          "us_pjm": {
+            "active_energy_kwh": 0.19184910791394413,
+            "idle_energy_kwh": 0.11357468502517926,
+            "operational_carbon_g": 122.4900427863919,
+            "work_attributable_carbon_g": 76.98915767262565,
+            "completed_requests": 1974
+          },
+          "us_miso": {
+            "active_energy_kwh": 0.19179920963567615,
+            "idle_energy_kwh": 0.11358776599859502,
+            "operational_carbon_g": 150.26745872028803,
+            "work_attributable_carbon_g": 94.20626477667733,
+            "completed_requests": 1974
+          },
+          "jp_tokyo": {
+            "active_energy_kwh": 0.13179635282150415,
+            "idle_energy_kwh": 0.07506013718255748,
+            "operational_carbon_g": 87.28464543093831,
+            "work_attributable_carbon_g": 56.1803616731653,
+            "completed_requests": 1974
+          }
+        }
+      }
+    }
+  }
+}

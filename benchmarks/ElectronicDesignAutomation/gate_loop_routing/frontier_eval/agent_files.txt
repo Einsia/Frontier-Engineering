@@ -1,0 +1,7 @@
+Task.md
+scripts/init.py
+verification/geometry.py
+instances/north.json
+instances/east.json
+instances/south.json
+instances/west.json

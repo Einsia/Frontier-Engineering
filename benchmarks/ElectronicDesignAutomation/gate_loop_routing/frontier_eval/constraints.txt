@@ -1,0 +1,1 @@
+Edit only scripts/init.py. Compute routes from each supplied board. Do not read the evaluation files, inspect other processes, use the network or store precomputed answers.

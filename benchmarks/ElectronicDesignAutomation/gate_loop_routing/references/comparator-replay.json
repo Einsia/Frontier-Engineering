@@ -1,0 +1,12 @@
+{
+  "revision": "bafa7d53162a3b1f128fec396bbde22fe972bf24",
+  "platform": "Charliecloud with Bubblewrap 0.13.1",
+  "benchmark": "ElectronicDesignAutomation/gate_loop_routing",
+  "direct": {
+    "valid": 1,
+    "combined_score": 0.7225937017302877,
+    "worst_link": 0.47071419583307983,
+    "boards": 4
+  },
+  "versions": "2.4.4 1.17.0"
+}
